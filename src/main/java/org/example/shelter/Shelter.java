@@ -29,7 +29,7 @@ public class Shelter <T extends Animal>{
 
     public List<T> findAvailableAnimals(){
         return animals.stream()
-                .filter(animal -> animal.getAdoptionStatus().equals(AdoptionStatus.AVAILABLE))
+                .filter(animal -> animal.getAdoptionStatus() == (AdoptionStatus.AVAILABLE))
                 .toList();
     }
 
