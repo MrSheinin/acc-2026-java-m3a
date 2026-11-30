@@ -30,6 +30,9 @@ public sealed abstract class Animal permits Dog,Cat,Bird {
     }
 
     public void markAsAdopted(){
+        if (adoptionStatus == AdoptionStatus.ADOPTED){
+            System.out.println("Animal is already adopted");
+        }
         this.adoptionStatus = AdoptionStatus.ADOPTED;
     }
 

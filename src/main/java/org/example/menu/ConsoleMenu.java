@@ -48,7 +48,15 @@ public class ConsoleMenu {
 
     private void addAnimal(){
         System.out.println("Chose animal species: Bird | Cat | Dog");
-        String species = scanner.nextLine().trim();
+        String species = scanner.nextLine().trim().toLowerCase();
+
+        switch (species) {
+            case "bird", "dog", "cat" -> {}
+            default -> {
+                System.out.println("Unsupported species " + species);
+                return;
+            }
+        }
 
         System.out.println("Name: ");
         String name = scanner.nextLine().trim();
@@ -92,7 +100,7 @@ public class ConsoleMenu {
     }
 
     private void findAnimalsBySpecies(){
-        System.out.println("Chose animal species: Bird | Cat | Dog");
+        System.out.println("Choose animal species: Bird | Cat | Dog");
         String species = scanner.nextLine().trim();
 
         List<Animal> animals =  shelter.findBySpecies(species);
